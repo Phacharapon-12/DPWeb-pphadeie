@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Cologne Cathedral</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700&family=Grenze+Gotisch:wght@400;600&display=swap">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- cathedral.svg is the opening picture. All other drawings are made by script.js, in metres. -->
+    <nav aria-label="Page sections">
+        <a class="home" href="#top">Kölner Dom</a>
+        <a href="#build">Building</a>
+        <a href="#height">Height</a>
+        <a href="#inside">Inside</a>
+        <a href="#war">War</a>
+        <a href="#climb">Climb</a>
+    </nav>
+
+    <header id="top">
+        <div class="title">
+            <h1>Cologne Cathedral</h1>
+            <p>It took 632 years to finish. You can climb it in one scroll.</p>
+        </div>
+        <img class="front" src="cathedral.svg" width="720" height="1620" alt="Drawing of the cathedral's west front, with its two tall pointed towers">
+    </header>
+
+    <main>
+        <section id="build">
+            <div class="intro">
+                <h2>Six centuries of building</h2>
+                <p>Drag through the years and watch it from the south side.</p>
+            </div>
+            <svg id="side-drawing" viewBox="-12 -165 172 167" role="img" aria-label="Drawing of the cathedral from the south, growing as the year changes"></svg>
+            <div class="timeline">
+                <label for="year">Year <output id="year-text" for="year">1560</output></label>
+                <input type="range" id="year" min="1248" max="1880" value="1560">
+                <p id="year-story" aria-live="polite"></p>
+            </div>
+        </section>
+
+        <section id="height">
+            <div class="intro">
+                <h2>157 metres tall</h2>
+                <p>When it was finished in 1880 it was the tallest building in the world. It kept the record for four years, until the Washington Monument.</p>
+                <div class="choices" id="choices" role="group" aria-label="Compare the cathedral with">
+                    <button type="button" data-name="liberty" aria-pressed="false">Statue of Liberty</button>
+                    <button type="button" data-name="bigben" aria-pressed="false">Big Ben</button>
+                    <button type="button" data-name="pyramid" aria-pressed="true">Great Pyramid</button>
+                    <button type="button" data-name="mahanakhon" aria-pressed="false">Mahanakhon, Bangkok</button>
+                    <button type="button" data-name="eiffel" aria-pressed="false">Eiffel Tower</button>
+                </div>
+                <p id="compare" aria-live="polite"></p>
+            </div>
+            <svg id="height-drawing" role="img" aria-label="The cathedral and the chosen building, drawn at the same scale"></svg>
+        </section>
+
+        <section id="inside">
+            <div class="window">
+                <canvas id="glass" width="480" height="760" role="img" aria-label="A tall pointed window made of small coloured squares"></canvas>
+                <canvas id="glass-light" width="480" height="760" aria-hidden="true"></canvas>
+            </div>
+            <div class="inside-text">
+                <h2>Inside</h2>
+                <p>In 2007 the artist Gerhard Richter filled the south transept window with about 11,300 squares of glass in 72 colours. A computer helped to choose where they went, at random.</p>
+                <button type="button" id="shuffle">Make another window</button>
+                <dl>
+                    <dt>Shrine of the Three Kings</dt>
+                    <dd>A golden chest, made around 1200, said to hold the bones of the Three Wise Men. The cathedral was built to house it.</dd>
+                    <dt>Gero Cross</dt>
+                    <dd>A life-size wooden cross from the 900s. It is older than the building around it.</dd>
+                    <dt>St Peter's Bell</dt>
+                    <dd>It weighs 24 tonnes. People in Cologne call it Dicker Pitter, or Fat Peter.</dd>
+                </dl>
+            </div>
+        </section>
+
+        <section id="war">
+            <div class="intro">
+                <h2>Still standing</h2>
+                <p>In the Second World War, bombing destroyed most of the old city. The cathedral was hit 14 times by bombs and badly damaged, but it did not fall.</p>
+            </div>
+            <div class="compare-city">
+                <svg id="city-before" preserveAspectRatio="xMidYMax meet" viewBox="-150 -166 300 168" role="img" aria-label="The cathedral surrounded by houses before the war"></svg>
+                <svg id="city-after" preserveAspectRatio="xMidYMax meet" viewBox="-150 -166 300 168" role="img" aria-label="The cathedral surrounded by ruins in 1945"></svg>
+            </div>
+            <div class="war-control">
+                <span>1939</span>
+                <input type="range" id="war-slider" min="0" max="100" value="50" aria-label="Move between 1939 and 1945">
+                <span>1945</span>
+            </div>
+        </section>
+
+        <!-- Tall block: .stage stays on screen while you scroll through it. -->
+        <section id="climb">
+            <div class="stage">
+                <svg id="climb-drawing" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+                <div class="climb-text">
+                    <h2>Climb the south tower</h2>
+                    <p class="count"><span id="steps">0</span> of 533 steps</p>
+                    <p id="climb-story"></p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>The drawings are simplified. Heights are rounded to the nearest metre, and the towers and roof were built in more stages than the timeline shows.</p>
+        <p>Read more: <a href="https://www.koelner-dom.de/en">Cologne Cathedral</a>, <a href="https://whc.unesco.org/en/list/292/">UNESCO World Heritage</a></p>
+        <p>Made by pphadeie.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

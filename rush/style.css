@@ -1,0 +1,505 @@
+:root {
+    --mist: #cdd8d5;
+    --ink: #17211f;
+    --stone: #46534f;
+    --stone-back: #71807b;
+    --line: #1f2927;
+    --opening: #a9bab5;
+    --roof: #5f7a70;
+    --ruby: #a3162e;
+    --display: "Grenze Gotisch", "Palatino Linotype", Palatino, serif;
+    --text: "Alegreya Sans", "Segoe UI", sans-serif;
+    --side: clamp(20px, 6vw, 96px);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background: var(--mist);
+    color: var(--ink);
+    font: 400 20px/1.5 var(--text);
+}
+
+h1,
+h2 {
+    margin: 0;
+    font-family: var(--display);
+    font-weight: 600;
+    line-height: 0.95;
+    text-wrap: balance;
+}
+
+h1 {
+    font-size: clamp(68px, 12vw, 184px);
+    line-height: 0.82;
+}
+
+h2 {
+    font-size: clamp(44px, 6vw, 84px);
+}
+
+p {
+    max-width: 34em;
+    margin: 16px 0 0;
+}
+
+svg,
+canvas {
+    display: block;
+}
+
+a {
+    color: inherit;
+}
+
+:focus-visible {
+    outline: 3px solid var(--ruby);
+    outline-offset: 3px;
+}
+
+/* Parts of the drawings */
+/* The thin outline hides the gaps between blocks of the same colour. */
+.stone { fill: var(--stone); stroke: var(--stone); stroke-width: 0.2; }
+.back { fill: var(--stone-back); }
+.roof { fill: var(--roof); }
+.opening { fill: var(--opening); }
+.line { fill: none; stroke: var(--line); stroke-width: 0.35; }
+.wood { fill: none; stroke: #5b3b22; stroke-width: 0.9; }
+.other { fill: var(--ruby); }
+.house { fill: #8b9a95; }
+.house-roof { fill: #7a4a40; }
+.ruin { fill: #6d7674; }
+
+/* Navigation */
+nav {
+    position: fixed;
+    z-index: 5;
+    top: 0;
+    left: 0;
+    right: 0;
+    display: flex;
+    gap: 4px 22px;
+    padding: 10px var(--side);
+    background: var(--ink);
+    color: white;
+    font-size: 17px;
+    overflow-x: auto;
+}
+
+nav a {
+    padding: 4px 0;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+nav a:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+nav .home {
+    margin-right: auto;
+    font-family: var(--display);
+    font-size: 22px;
+    line-height: 1.2;
+}
+
+section {
+    scroll-margin-top: 50px;
+}
+
+/* Opening */
+#top {
+    display: grid;
+    grid-template-columns: 1.25fr 1fr;
+    align-items: end;
+    height: 100vh;
+    height: 100svh;
+    min-height: 540px;
+    padding: 70px var(--side) 0;
+    overflow: hidden;
+    border-bottom: 10px solid var(--ink);
+}
+
+.title {
+    align-self: center;
+}
+
+.title p {
+    font-size: clamp(21px, 2vw, 28px);
+}
+
+.front {
+    justify-self: center;
+    width: 100%;
+    height: calc(100vh - 90px);
+    height: calc(100svh - 90px);
+    min-height: 450px;
+    object-fit: contain;
+    object-position: bottom;
+}
+
+/* Timeline */
+#build {
+    padding: 40px var(--side) 60px;
+}
+
+/* Short enough to see the drawing and its slider together. */
+#side-drawing {
+    width: 100%;
+    height: clamp(260px, calc(100vh - 420px), 640px);
+    margin-top: 20px;
+    border-bottom: 4px solid var(--ink);
+}
+
+.timeline label {
+    display: block;
+    margin-top: 18px;
+    font-weight: 700;
+}
+
+.timeline output {
+    margin-left: 6px;
+    font: 600 48px/1 var(--display);
+}
+
+.timeline p {
+    min-height: 3em;
+}
+
+input[type="range"] {
+    width: 100%;
+    height: 32px;
+    margin: 0;
+    accent-color: var(--ruby);
+    cursor: pointer;
+}
+
+/* Height */
+#height {
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    gap: 40px;
+    align-items: end;
+    padding: 90px var(--side) 0;
+    background: #e6d9a8;
+}
+
+#height .intro {
+    align-self: center;
+    padding-bottom: 60px;
+}
+
+#height-drawing {
+    width: 100%;
+    height: min(80vh, 720px);
+}
+
+#height-drawing text {
+    fill: var(--ink);
+    font-family: var(--text);
+    font-weight: 500;
+}
+
+#height-drawing .grid {
+    stroke: var(--ink);
+    stroke-opacity: 0.25;
+}
+
+.choices {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 28px;
+}
+
+button {
+    padding: 10px 16px;
+    border: 2px solid var(--ink);
+    border-radius: 0;
+    background: transparent;
+    color: inherit;
+    font: 500 18px/1.2 var(--text);
+    cursor: pointer;
+}
+
+button:hover {
+    background: rgba(23, 33, 31, 0.12);
+}
+
+button[aria-pressed="true"] {
+    background: var(--ink);
+    color: white;
+}
+
+#compare {
+    min-height: 3em;
+    font-weight: 500;
+}
+
+/* Inside */
+#inside {
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    gap: clamp(30px, 7vw, 110px);
+    align-items: center;
+    padding: 110px var(--side);
+    background: #13161b;
+    color: #eceae4;
+}
+
+.window {
+    position: relative;
+    justify-self: center;
+    width: min(100%, 420px);
+    padding-bottom: 90px;
+}
+
+.window canvas {
+    width: 100%;
+    height: auto;
+}
+
+/* The coloured light that falls on the floor */
+#glass-light {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    height: 150px !important;
+    filter: blur(22px);
+    opacity: 0.55;
+}
+
+#glass {
+    position: relative;
+    z-index: 1;
+}
+
+#inside button {
+    margin-top: 24px;
+    border-color: #eceae4;
+}
+
+#inside button:hover {
+    background: #eceae4;
+    color: #13161b;
+}
+
+#inside :focus-visible,
+#climb :focus-visible {
+    outline-color: #f1c64a;
+}
+
+dl {
+    margin: 44px 0 0;
+}
+
+dt {
+    font: 600 30px/1.1 var(--display);
+}
+
+dd {
+    max-width: 32em;
+    margin: 4px 0 24px;
+}
+
+/* War */
+#war {
+    padding: 40px var(--side) 60px;
+    background: #b9c0c0;
+}
+
+.compare-city {
+    position: relative;
+    margin-top: 30px;
+    border-bottom: 4px solid var(--ink);
+}
+
+.compare-city svg {
+    width: 100%;
+    height: clamp(260px, calc(100vh - 370px), 640px);
+}
+
+#city-after {
+    position: absolute;
+    inset: 0;
+    background: #8d9292;
+}
+
+.war-control {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    margin-top: 14px;
+    font: 600 30px/1 var(--display);
+}
+
+/* Climb: the cathedral is lit up green at night */
+#climb {
+    --stone: #7f9a8f;
+    --line: #33463f;
+    --opening: #14222b;
+    height: 700vh;
+    color: #f2f4ef;
+}
+
+.stage {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    height: 100svh;
+    overflow: hidden;
+    background: #22343d;
+}
+
+#climb-drawing {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+#climb-drawing .marker {
+    stroke: #f1c64a;
+    stroke-width: 0.25;
+}
+
+#climb-drawing .climber {
+    fill: #f1c64a;
+}
+
+.climb-text {
+    position: absolute;
+    top: 50%;
+    left: var(--side);
+    width: 40%;
+    transform: translateY(-50%);
+}
+
+.count {
+    font-size: 24px;
+}
+
+.count span {
+    display: block;
+    font: 600 clamp(90px, 15vw, 210px)/0.85 var(--display);
+    font-variant-numeric: tabular-nums;
+}
+
+#climb-story {
+    min-height: 4.5em;
+    font-size: 23px;
+}
+
+footer {
+    padding: 50px var(--side) 60px;
+    background: var(--ink);
+    color: #cdd8d5;
+    font-size: 17px;
+}
+
+@media (max-width: 760px) {
+    body {
+        font-size: 18px;
+    }
+
+    nav {
+        justify-content: space-between;
+        gap: 4px 12px;
+        font-size: 16px;
+    }
+
+    nav .home {
+        display: none;
+    }
+
+    #top {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto 1fr;
+    }
+
+    .title {
+        padding-top: 12px;
+    }
+
+    .front {
+        height: 100%;
+        min-height: 0;
+    }
+
+    #build,
+    #inside,
+    #war {
+        padding-top: 72px;
+        padding-bottom: 64px;
+    }
+
+    #side-drawing {
+        height: 100vw;
+    }
+
+    .compare-city svg {
+        height: 80vw;
+    }
+
+    #height,
+    #inside {
+        grid-template-columns: 1fr;
+    }
+
+    #height {
+        gap: 24px;
+        padding-top: 24px;
+    }
+
+    #height .intro {
+        padding-bottom: 40px;
+    }
+
+    /* The drawing goes first, so it stays in view above the buttons. */
+    #height-drawing {
+        order: -1;
+        height: 40vh;
+        border-bottom: 4px solid var(--ink);
+    }
+
+    .window {
+        width: 78%;
+    }
+
+    .climb-text {
+        top: auto;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        padding: 20px var(--side) 26px;
+        transform: none;
+        background: #13202a;
+    }
+
+    .climb-text h2 {
+        font-size: 34px;
+    }
+
+    .count span {
+        display: inline;
+        font-size: 64px;
+    }
+
+    #climb-story {
+        font-size: 18px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+}
